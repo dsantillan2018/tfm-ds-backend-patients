@@ -64,10 +64,14 @@ public class PatientsController {
     public ResponseEntity<PatientResponseDto> updatePatient(
             @PathVariable("patientId") long patientId,
             @PathVariable("dentistId") String dentistId,
-            @RequestHeader("If-Match") long version,
+            @RequestHeader("If-Match") String version,
             @RequestBody String request) {
         PatientResponseDto response = patientService
-                .updatePatient(request, patientId, UUID.fromString(dentistId), version);
+                .updatePatient(
+                        request,
+                        patientId,
+                        UUID.fromString(dentistId),
+                        Long.parseLong(version.replace("\"", "")));
         return ResponseEntity.ok()
                 .eTag(String.valueOf(response.getVersion())) // Set the ETag header with the updated patient's version
                 .body(response);
